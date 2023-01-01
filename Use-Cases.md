@@ -75,7 +75,7 @@ an3 = 4**k / k**2
 ratioTest(an1), ratioTest(an2), ratioTest(an3)
 ```
 ```sh
-(converges to 1/4 (~0.25)), converges to 0 (~0.0)), diverges)
+(converges to 1/4 (~0.25), converges to 0 (~0.0), diverges)
 ```
 # Limits and Continuity
 # Differential Calculus
