@@ -78,15 +78,15 @@ ratioTest(an1), ratioTest(an2), ratioTest(an3)
 (converges to 1/4 (~0.25), converges to 0 (~0.0), diverges)
 ```
 # Limits and Continuity
-## Constant Functions
-Are the functions constant in the specified intervals?
+## Continuous Functions
+Are the functions continuous in the specified intervals?
 
 (a) $\displaystyle {1 \over x-2}$ in $[-1, 1]$
 (b) $\displaystyle 2x + x^{2/3} $ in $[-1, 1]$
 (c) $\displaystyle {e^x \over e^x - 1}$ in $[-1, 1]$
 ```py
 import sympy as sp
-from anlis.polynomial import isConstant
+from anlis.polynomial import isContinuous
 
 x = sp.Symbol("x")
 f1 = 1 / (x - 2)
@@ -95,7 +95,7 @@ f3 = sp.exp(x) / (sp.exp(x) - 1)
 
 interval = (-1, 1)
 
-isConstant(f1, interval), isConstant(f2, interval), isConstant(f3, interval)
+isContinuous(f1, interval), isContinuous(f2, interval), isContinuous(f3, interval)
 ```
 ```sh
 (True, True, False)
