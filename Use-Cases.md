@@ -60,7 +60,21 @@ geometricSum(2, 3/2), geometricSum(1, -0.01), geometricSum(1/3, 2/9)
 (a) $\displaystyle1 + {1 \over 2^2} + {1 \over 2^4} + {1 \over 2^6} + ...$
 (b) $\displaystyle\sum_{k=0}^{\infty} {3^k \over k!}$
 (c) $\displaystyle\sum_{k=0}^{\infty} {4^k \over k^2}$
+```py
+import sympy as sp
+from anlis.convergence import ratioTest
+from anlis.series.geometric import fromElements
 
+k = sp.Symbol("k")
+an1 = fromElements({ 1: 1, 2: 1 /2**2 }, k)
+an2 = 3**k / sp.factorial(k)
+an3 = 4**k / k**2
+
+ratioTest(an1), ratioTest(an2), ratioTest(an3)
+```
+```sh
+(converges to 1/4 (~0.25)), converges to 0 (~0.0)), diverges)
+```
 # Limits and Continuity
 # Differential Calculus
 # Integral Calculus
