@@ -82,7 +82,7 @@ ratioTest(an1), ratioTest(an2), ratioTest(an3)
 Are the functions continuous in the specified intervals?
 
 (a) $\displaystyle {1 \over x-2}$ in $[-1, 1]$
-(b) $\displaystyle 2x + x^{2/3} $ in $[-1, 1]$
+(b) $\displaystyle 2x + x^{2/3}$ in $[-1, 1]$
 (c) $\displaystyle {e^x \over e^x - 1}$ in $[-1, 1]$
 ```py
 import sympy as sp
