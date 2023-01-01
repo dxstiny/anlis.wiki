@@ -1,6 +1,6 @@
 # Sequences and Series
 ## Arithmetic Sequences
-### From an arithmetic sequence we know $a_{22} = 489$ and $a_{51} = 1127$. What is $a_{53}$?
+From an arithmetic sequence we know $a_{22} = 489$ and $a_{51} = 1127$. What is $a_{53}$?
 ```py
 import sympy as sp
 from anlis.series.arithmetic import fromElements
@@ -10,7 +10,7 @@ series.subs(sp.Symbol("n"), 53) # insert 53 for n
 ```
 $1171.0$
 ## Geometric Sequences
-### From a geometric sequence we know $c_6 = 7290$ and $c_9 = -196'830$. What is $c_4$?
+From a geometric sequence we know $c_6 = 7290$ and $c_9 = -196'830$. What is $c_4$?
 ```py
 import sympy as sp
 from anlis.series.geometric import fromElements
@@ -20,7 +20,7 @@ series.subs(sp.Symbol("n"), 4) # insert 4 for n
 ```
 $810.0$
 ## Limits of Sequences
-### Consider the sequence $\displaystyle a_n = {1-(-1)^n \over n}$. Write down the first 5 members of this sequence.
+Consider the sequence $\displaystyle a_n = {1-(-1)^n \over n}$. Write down the first 5 members of this sequence.
 ```py
 import sympy as sp
 from anlis.series import seriesPlot
@@ -44,7 +44,7 @@ a_5 = 2/5
 ```
 ![image](https://user-images.githubusercontent.com/48208462/210174860-c59118bb-f3d6-4b69-9001-15ed04a29aa5.png)
 ## Geometric Series
-### Determine the sums of the following geometric series:
+Determine the sums of the following geometric series:
 (a) $\displaystyle 2 + {3 \over 2} + ...$ (b) $\displaystyle 1 - 0.01 - ...$ (c) $\displaystyle {1 \over 3} + {2 \over 9} + ...$
 ```py
 import sympy as sp
@@ -56,7 +56,7 @@ geometricSum(2, 3/2), geometricSum(1, -0.01), geometricSum(1/3, 2/9)
 (8.00000000000000, 0.990099009900990, 1.00000000000000)
 ```
 ## Ratio Test
-### Investigate whether the following series converge or diverge
+Investigate whether the following series converge or diverge
 (a) $\displaystyle1 + {1 \over 2^2} + {1 \over 2^4} + {1 \over 2^6} + ...$
 (b) $\displaystyle\sum_{k=0}^{\infty} {3^k \over k!}$
 (c) $\displaystyle\sum_{k=0}^{\infty} {4^k \over k^2}$
