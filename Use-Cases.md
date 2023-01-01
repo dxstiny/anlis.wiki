@@ -79,11 +79,11 @@ ratioTest(an1), ratioTest(an2), ratioTest(an3)
 ```
 # Limits and Continuity
 ## Continuous Functions
-Are the functions continuous in the specified intervals?
+Are the functions continuous in the interval [-1, 1]?
 
-(a) $\displaystyle {1 \over x-2}$ in $[-1, 1]$
-(b) $\displaystyle 2x + x^{2/3}$ in $[-1, 1]$
-(c) $\displaystyle {e^x \over e^x - 1}$ in $[-1, 1]$
+(a) $\displaystyle {1 \over x-2}$
+(b) $\displaystyle 2x + x^{2/3}$
+(c) $\displaystyle {e^x \over e^x - 1}$
 ```py
 import sympy as sp
 from anlis.polynomial import isContinuous
