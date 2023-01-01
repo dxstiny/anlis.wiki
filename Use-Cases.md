@@ -6,7 +6,7 @@ import sympy as sp
 from anlis.series.arithmetic import fromElements
 
 series = fromElements({ 22: 489, 51: 1127 })
-series.subs(sp.Symbol("n"), 53)
+series.subs(sp.Symbol("n"), 53) # insert 53 for n
 ```
 $1171.0$
 ## Geometric Sequences
@@ -16,9 +16,51 @@ import sympy as sp
 from anlis.series.geometric import fromElements
 
 series = fromElements({ 6: 7290, 9: -196_830 })
-series.subs(sp.Symbol("n"), 4)
+series.subs(sp.Symbol("n"), 4) # insert 4 for n
 ```
 $810.0$
+## Limits of Sequences
+### Consider the sequence $a_n = {1-(-1)^n \over n}$. Write down the first 5 members of this sequence.
+```py
+import sympy as sp
+from anlis.series import seriesPlot
+
+n = sp.Symbol("n")
+a_n = (1 - (-1)**n) / n
+
+# we can use sympy to find the first five terms
+for i in range(1, 6):
+    print(f"a_{i} = {a_n.subs(n, i)}")
+
+# we can also plot the first 10 terms
+seriesPlot(a_n, 10)
+```
+```sh
+a_1 = 2
+a_2 = 0
+a_3 = 2/3
+a_4 = 0
+a_5 = 2/5
+```
+![image](https://user-images.githubusercontent.com/48208462/210174860-c59118bb-f3d6-4b69-9001-15ed04a29aa5.png)
+## Geometric Series
+### Determine the sums of the following geometric series:
+(a) $2 + {3 \over 2} + ...$ (b) $1 - 0.01 - ...$ (c) ${1 \over 3} + {2 \over 9} + ...$
+```py
+import sympy as sp
+from anlis.series.geometric import geometricSum
+
+geometricSum(2, 3/2), geometricSum(1, -0.01), geometricSum(1/3, 2/9)
+```
+```sh
+(8.00000000000000, 0.990099009900990, 1.00000000000000)
+```
+## Ratio Test
+### Investigate whether the following series converge or diverge
+(a) $1 + {1 \over 2^2} + {1 \over 2^4} + {1 \over 2^6} + ...$
+(b) $\sum_{k=0}^{+\infty} [ {3^k \over k!} ]$
+(c)
+
 # Limits and Continuity
 # Differential Calculus
 # Integral Calculus
