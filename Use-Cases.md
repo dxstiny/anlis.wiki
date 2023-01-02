@@ -160,7 +160,7 @@ oneSidedDerivative(f, 0, "-"), oneSidedDerivative(g, 0),\
 ```sh
 (0, 0, 4, 0.500000000000000)
 ```
-## Differential
+## Differentials
 Imagine that you want to determine the mass of a spherical sculpture made of granite (spec. weight $\displaystyle \rho = 2900 {kg \over m^3}$). You have a flexible measuring tape and measure the circumference $U = 3m$ with an accuracy of $\Delta U = \pm 3cm$.
 You do not have a scale with you to calculate the weight. The trailer on which you want to load the sculpture may carry a maximum load of 1500kg, from which 150kg must already be deducted for fastening material. Can you load the sculpture onto the trailer?
 Calculate the mass of the sculpture including possible measurement errors.
@@ -188,7 +188,7 @@ print( mMin, mMax, relativeDifferential(m, (U, 3), 0.03) )
 ```
 $1362kg > 1500kg - 150kg = 1350kg$.
 
-## Differential #2
+## Differentials #2
 Let's assume you have no way of taking the root (i.e. neither a calculator nor a computer). You still want to calculate V15 to three decimal places.
 Use differentials to get an approximation.
 ```py
