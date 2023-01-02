@@ -102,6 +102,16 @@ isContinuous(f1, interval), isContinuous(f2, interval), isContinuous(f3, interva
 ```
 
 # Differential Calculus
+Given the piecewise-defined function
+
+$$\displaystyle
+ f(x) =
+  \begin{cases} 
+      \hfill 5 \hfill & \text{ for x < 0} \\
+      \hfill x^2 + 5 \hfill & \text{ for x $\in$ [0, 2]} \\
+      \hfill 0.5x + 8 \hfill & \text{ for x > 2} \\
+  \end{cases}$$
+
 # Integral Calculus
 # Power- and Taylor Series
 # Multidimensional Calculus
