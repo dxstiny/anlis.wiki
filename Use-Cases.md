@@ -1,8 +1,7 @@
-# Sequences and Series
-
 Disclaimer: Most of the examples/exercises below were created by Josef E. Bürgler & Joachim Wirth for the Lucerne University of Applied Sciences & Arts ([HSLU](https://www.hslu.ch/)). Some of these are in turn from [Hughes-Hallet et al., Calculus, 6th Ed., Wiley](https://www.wiley.com/en-us/Calculus%3A+Single+and+Multivariable%2C+6th+Edition-p-9781118547854).
 I hope I am not infringing any copyright - if you think I am, please let me know.
 
+# Sequences and Series
 ## Arithmetic Sequences
 From an arithmetic sequence we know $a_{22} = 489$ and $a_{51} = 1127$. What is $a_{53}$?
 ```py
