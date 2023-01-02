@@ -264,8 +264,8 @@ turningPoints(f, x), saddlePoints(f, x)
 # Integral Calculus
 ## Basic Integrals with SymPy
 Determine the integrals of the functions.
-$\displaystyle (a) f(x) = x^3 + x$ in [0, 1]
-$\displaystyle (b) f(x) = e^x cos(x)
+(a) $\displaystyle f(x) = x^3 + x$ in [0, 1]
+(b) $\displaystyle f(x) = e^x cos(x)
 ```py
 import sympy as sp
 
@@ -273,7 +273,7 @@ x = sp.Symbol("x")
 f = x**3 + x
 f.integrate((x, 0, 1))
 ```
-$3 \over 4$
+$\displaystyle 3 \over 4$
 ```py
 import sympy as sp
 
@@ -281,6 +281,106 @@ x = sp.Symbol("x")
 f = sp.exp(x) * sp.cos(x)
 f.integrate(x)
 ```
-${e^x sin(x) \over 2} + {e^x cos(x) \over 2}$
+$\displaystyle {e^x sin(x) \over 2} + {e^x cos(x) \over 2}$
+## Approximation
+### Trapezodial Rule
+Use the trapezoidal rule to calculate the following integral with the given number of subintervals. What is the minimum number of subintervals to obtain an accuracy of 8 digits (after the decimal point)?
+$$\displaystyle \int_{2}^{-1} e^{-x^2}dx, n = (32, 64, 128, ...)$$
+```py
+import sympy as sp
+from anlis.integral import trapezoidalRule
+
+x = sp.Symbol("x")
+f = sp.exp(-x**2)
+a, b = -1, 2
+
+correct = f.integrate((x, a, b))
+
+n = 32
+while True:
+    approx = trapezoidalRule(f, a, b, n)
+    eps = abs(approx - correct)
+    print(n, approx, float(eps))
+    if eps < 5e-9:
+        break
+    if n > 1e4:
+        print("Too many iterations")
+        break
+    n *= 2
+
+n, approx
+```
+```sh
+32 1.628312899375075 0.000592624199773643
+64 1.6287573823717132 0.0001481412031355138
+128 1.628868489202797 3.7034372051784487e-05
+256 1.6288962650398937 9.258534954996052e-06
+512 1.6289032089447377 2.314630110981527e-06
+1024 1.6289049449175454 5.786573032555552e-07
+2048 1.628905378910543 1.4466430571612107e-07
+4096 1.628905487408768 3.6166080645146793e-08
+8192 1.6289055145333293 9.041519381399611e-09
+16384 1.6289055213144663 2.26038239613189e-09
+(16384, 1.6289055213144663)
+```
+### Simpson's Rule
+Now use Simpson's rule for the previous task
+```py
+import sympy as sp
+from anlis.integral import simpsonsRule
+
+x = sp.Symbol("x")
+f = sp.exp(-x**2)
+a, b = -1, 2
+
+correct = f.integrate((x, a, b))
+
+n = 32
+while True:
+    approx = simpsonsRule(f, a, b, n)
+    eps = abs(approx - correct)
+    print(n, approx, float(eps))
+    if eps < 5e-9:
+        break
+    if n > 1e4:
+        print("Too many iterations")
+        break
+    n *= 2
+
+n, approx
+```
+```sh
+32 1.6289058391715252 3.1559667649962223e-07
+64 1.6289055433705921 1.9795743418497123e-08
+128 1.6289055248131583 1.23830960664719e-09
+(128, 1.6289055248131583)
+```
+## Arc Length
+Calculate the arc length of the curve $\displaystyle y=\sqrt{x^3}$ from $x = 0$ to $x = 5$.
+```py
+import sympy as sp
+from anlis.integral import arcLength
+
+x = sp.Symbol("x")
+f = x**(3/2)
+arcLength(f, 0, 5)
+```
+$\displaystyle 12.4074074074074$
+## Arc Length in Polar Coordinates (Archimedean Spiral)
+Find the arc length of the Archimedean spirals.
+(a) $\displaystyle r=\phi$ from $\phi = 0$ to $\phi = 1$
+(b) $\displaystyle r=e^{\phi}$ from $\phi = 0$ to $\phi = ln(2)$
+```py
+import sympy as sp
+from anlis.integral import archimedeanSpiralLength
+from IPython.display import display
+
+phi = sp.Symbol("phi")
+
+display( archimedeanSpiralLength(0, 1), archimedeanSpiralLength(0, sp.ln(2), sp.exp(phi)) )
+```
+$\displaystyle {log(1 + \sqrt{2}) \over 2} + {\sqrt{2} \over 2}$
+
+$\displaystyle \sqrt{2}$
 # Power- and Taylor Series
 # Multidimensional Calculus
