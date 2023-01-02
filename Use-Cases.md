@@ -368,6 +368,7 @@ arcLength(f, 0, 5)
 $\displaystyle 12.4074074074074$
 ## Arc Length in Polar Coordinates (Archimedean Spiral)
 Find the arc length of the Archimedean spirals.
+
 (a) $\displaystyle r=\phi$ from $\phi = 0$ to $\phi = 1$
 (b) $\displaystyle r=e^{\phi}$ from $\phi = 0$ to $\phi = ln(2)$
 ```py
