@@ -179,6 +179,88 @@ print( mMin, mMax, relativeDifferential(m, (U, 3), 0.03) )
 1282.5742031365326 1361.9086899284832 0.0300000000000000
 ```
 $1362kg > 1500kg - 150kg = 1350kg$.
+
+## Differential #2
+Let's assume you have no way of taking the root (i.e. neither a calculator nor a computer). You still want to calculate V15 to three decimal places.
+Use differentials to get an approximation.
+```py
+import sympy as sp
+from anlis.differential import absoluteDifferential
+
+x = sp.Symbol("x")
+f = sp.sqrt(x)
+
+x0 = 16
+dx = -1
+
+f0 = 4 # f(x0) = sqrt(16) = 4
+df = absoluteDifferential(f, (x, x0), dx)
+
+print( float(f0 + df), float(f.subs(x, x0 + dx)) )
+```
+```sh
+3.875 3.872983346207417
+```
+## Local (Relative) Extrema
+Which critical points are local minima or local maxima?
+$$f(x) = x^3 - 9x^2 - 48x + 52$$
+```py
+import sympy as sp
+from anlis.criticalPoints import criticalPoints, minima, maxima
+
+x = sp.Symbol("x")
+f = x**3 - 9*x**2 - 48*x + 52
+
+criticalPoints(f, x), minima(f, x), maxima(f, x)
+```
+```sh
+([{x: -2}, {x: 8}], [{x: 8}], [{x: -2}])
+```
+## Curvature
+Determine the curvature of the parabola $\displaystyle y = ax^2 (a > 0)$ at the point $(0, 0)$. Determine the centre circle of the circle of curvature for this point.
+```py
+import sympy as sp
+from anlis.derivative import curvature, centreOfCurvature
+
+a, x = sp.symbols("a x")
+f = a * x**2
+
+mx, my = centreOfCurvature(f, x)
+
+curvature(f).subs(x, 0), mx.subs(x, 0), my.subs(x, 0)
+```
+```sh
+(2*a, 0, 1/(2*a))
+```
+## Curve Discussion
+Prove that $\displaystyle y = {-2 \over 3} x^3 + 2x^2 - 2x + 2$ has a saddle point at the point $\displaystyle x_0 = 1$.
+```py
+import sympy as sp
+from anlis.criticalPoints import turningPoints, saddlePoints
+
+x = sp.Symbol("x")
+f = -2/3 * x**3 + 2*x**2 - 2*x + 2
+
+turningPoints(f, x), saddlePoints(f, x)
+```
+```sh
+([{x: 1.00000000000000}], [{x: 1.00000000000000}])
+```
+## Curve Discussion #2
+Find turning and saddle points.
+$$\displaystyle y(x) = { -5x^2 + 5 \over x^3 }
+```py
+import sympy as sp
+from anlis.criticalPoints import turningPoints, saddlePoints
+
+x = sp.Symbol("x")
+f = (-5*x**2 + 5) / x**3
+
+turningPoints(f, x), saddlePoints(f, x)
+```
+```sh
+([-sqrt(6), sqrt(6)], [])
+```
 # Integral Calculus
 # Power- and Taylor Series
 # Multidimensional Calculus
