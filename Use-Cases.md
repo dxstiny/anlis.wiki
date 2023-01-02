@@ -248,7 +248,7 @@ turningPoints(f, x), saddlePoints(f, x)
 ```
 ## Curve Discussion #2
 Find turning and saddle points.
-$$\displaystyle y(x) = { -5x^2 + 5 \over x^3 }
+$$\displaystyle y(x) = { -5x^2 + 5 \over x^3 }$$
 ```py
 import sympy as sp
 from anlis.criticalPoints import turningPoints, saddlePoints
@@ -262,5 +262,25 @@ turningPoints(f, x), saddlePoints(f, x)
 ([-sqrt(6), sqrt(6)], [])
 ```
 # Integral Calculus
+## Basic Integrals with SymPy
+Determine the integrals of the functions.
+$\displaystyle (a) f(x) = x^3 + x$ in [0, 1]
+$\displaystyle (b) f(x) = e^x cos(x)
+```py
+import sympy as sp
+
+x = sp.Symbol("x")
+f = x**3 + x
+f.integrate((x, 0, 1))
+```
+$3 \over 4$
+```py
+import sympy as sp
+
+x = sp.Symbol("x")
+f = sp.exp(x) * sp.cos(x)
+f.integrate(x)
+```
+${e^x sin(x) \over 2} + {e^x cos(x) \over 2}$
 # Power- and Taylor Series
 # Multidimensional Calculus
