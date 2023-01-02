@@ -103,9 +103,20 @@ isContinuous(f1, interval), isContinuous(f2, interval), isContinuous(f3, interva
 
 # Differential Calculus
 ## Finding the Roots with Newton-Raphson
-Solve the equation using Newton's method with the different starting values 0.904, 0.905, 0.906.
-Which starting value leads to a third solution?
+Solve the equation using Newton's method with the different starting values 0.904, 0.905, 0.906, 1.00.
+$$\displaystyle g(x) = sin(x) - {2 \over 3} x$$
+```py
+import sympy as sp
+from anlis.derivative import newtonRaphson
 
+x = sp.Symbol("x")
+g = sp.sin(x) - 2/3*x
+
+newtonRaphson(g, 0.904), newtonRaphson(g, 0.905), newtonRaphson(g, 0.906), newtonRaphson(g, 1)
+```
+```sh
+(-1.495781568222099, -1.495781568222099, 0.0, 1.495781568222099)
+```
 ## One-Sided Derivatives
 Given the piecewise-defined function
 
@@ -141,6 +152,33 @@ oneSidedDerivative(f, 0, "-"), oneSidedDerivative(g, 0),\
 ```sh
 (0, 0, 4, 0.500000000000000)
 ```
+## Differential
+Imagine that you want to determine the mass of a spherical sculpture made of granite (spec. weight $\displaystyle \rho = 2900 {kg \over m^3}$). You have a flexible measuring tape and measure the circumference $U = 3m$ with an accuracy of $\Delta U = \pm 3cm$.
+You do not have a scale with you to calculate the weight. The trailer on which you want to load the sculpture may carry a maximum load of 1500kg, from which 150kg must already be deducted for fastening material. Can you load the sculpture onto the trailer?
+Calculate the mass of the sculpture including possible measurement errors.
+```py
+import sympy as sp
+from anlis.differential import absoluteDifferential, relativeDifferential
+
+U = sp.Symbol("U")
+r = U / (2*sp.pi) # U = 2*pi*r
+V = 4/3 * sp.pi * r**3
+density = 2900 # kg/m^3
+m = density*V
+
+U0 = 3 # m
+dU = 0.03 # m
+
+dm = absoluteDifferential(m, (U, U0), dU)
+m0 = m.subs(U, U0)
+mMin, mMax = float(m0 - dm), float(m0 + dm)
+
+print( mMin, mMax, relativeDifferential(m, (U, 3), 0.03) )
+```
+```sh
+1282.5742031365326 1361.9086899284832 0.0300000000000000
+```
+$1362kg > 1500kg - 150kg = 1350kg$.
 # Integral Calculus
 # Power- and Taylor Series
 # Multidimensional Calculus
