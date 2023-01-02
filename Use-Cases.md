@@ -102,16 +102,45 @@ isContinuous(f1, interval), isContinuous(f2, interval), isContinuous(f3, interva
 ```
 
 # Differential Calculus
+## Finding the Roots with Newton-Raphson
+Solve the equation using Newton's method with the different starting values 0.904, 0.905, 0.906.
+Which starting value leads to a third solution?
+
+## One-Sided Derivatives
 Given the piecewise-defined function
 
-$$\displaystyle
- f(x) =
+$$\displaystyle f(x) =
   \begin{cases} 
       \hfill 5 \hfill & \text{ for x < 0} \\
       \hfill x^2 + 5 \hfill & \text{ for x $\in$ [0, 2]} \\
       \hfill 0.5x + 8 \hfill & \text{ for x > 2} \\
   \end{cases}$$
 
+Determine the one-sided derivatives at the points x = 0, x = 2. At which points does the derivative exist?
+
+```py
+import sympy as sp
+from anlis.derivative import oneSidedDerivative, existsDerivative
+
+x = sp.Symbol("x")
+f = x - x + 5 # constant function f(x) = 5, x-x to make it a sympy function (didn't find a better way)
+g = x**2 + 5
+h = 0.5*x + 8
+
+import sympy as sp
+from anlis.derivative import oneSidedDerivative
+
+x = sp.Symbol("x")
+f = x - x + 5 # constant function f(x) = 5, x-x to make it a sympy function (didn't find a better way)
+g = x**2 + 5
+h = 0.5*x + 8
+
+oneSidedDerivative(f, 0, "-"), oneSidedDerivative(g, 0),\
+    oneSidedDerivative(g, 2, "-"), oneSidedDerivative(h, 2, "-")
+```
+```sh
+(0, 0, 4, 0.500000000000000)
+```
 # Integral Calculus
 # Power- and Taylor Series
 # Multidimensional Calculus
