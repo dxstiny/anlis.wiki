@@ -1,6 +1,6 @@
 # Sequences and Series
 
-Disclaimer: Most of the examples/exercises below were created by Josef E. Bürgler & Joachim Wirth for the Lucerne University of Applied Sciences & Arts [(HSLU)](https://www.hslu.ch/). Some of these are in turn from Hughes-Hallet et al., Calculus, 6th Ed., Wiley.
+Disclaimer: Most of the examples/exercises below were created by Josef E. Bürgler & Joachim Wirth for the Lucerne University of Applied Sciences & Arts ([HSLU](https://www.hslu.ch/)). Some of these are in turn from Hughes-Hallet et al., Calculus, 6th Ed., Wiley.
 I hope I am not infringing any copyright - if you think I am, please let me know.
 
 ## Arithmetic Sequences
