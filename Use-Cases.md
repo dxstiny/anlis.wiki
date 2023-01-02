@@ -1,4 +1,8 @@
 # Sequences and Series
+
+Disclaimer: Most of the examples/exercises below were created by Josef E. Bürgler & Joachim Wirth for the Lucerne University of Applied Sciences & Arts [(HSLU)](https://www.hslu.ch/). Some of these are in turn from Hughes-Hallet et al., Calculus, 6th Ed., Wiley.
+I hope I am not infringing any copyright - if you think I am, please let me know.
+
 ## Arithmetic Sequences
 From an arithmetic sequence we know $a_{22} = 489$ and $a_{51} = 1127$. What is $a_{53}$?
 ```py
@@ -394,4 +398,6 @@ $\displaystyle {log(1 + \sqrt{2}) \over 2} + {\sqrt{2} \over 2}$
 
 $\displaystyle \sqrt{2}$
 # Power- and Taylor Series
+#TODO
 # Multidimensional Calculus
+#TODO
