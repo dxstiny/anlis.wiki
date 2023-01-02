@@ -46,7 +46,11 @@ a_5 = 2/5
 ## Geometric Series
 Determine the sums of the following geometric series:
 
-(a) $\displaystyle 2 + {3 \over 2} + ...$ (b) $\displaystyle 1 - 0.01 - ...$ (c) $\displaystyle {1 \over 3} + {2 \over 9} + ...$
+(a) $\displaystyle 2 + {3 \over 2} + ...$
+
+(b) $\displaystyle 1 - 0.01 - ...$
+
+(c) $\displaystyle {1 \over 3} + {2 \over 9} + ...$
 ```py
 import sympy as sp
 from anlis.series.geometric import geometricSum
@@ -60,7 +64,9 @@ geometricSum(2, 3/2), geometricSum(1, -0.01), geometricSum(1/3, 2/9)
 Investigate whether the following series converge or diverge
 
 (a) $\displaystyle1 + {1 \over 2^2} + {1 \over 2^4} + {1 \over 2^6} + ...$
+
 (b) $\displaystyle\sum_{k=0}^{\infty} {3^k \over k!}$
+
 (c) $\displaystyle\sum_{k=0}^{\infty} {4^k \over k^2}$
 ```py
 import sympy as sp
@@ -82,7 +88,9 @@ ratioTest(an1), ratioTest(an2), ratioTest(an3)
 Are the functions continuous in the interval [-1, 1]?
 
 (a) $\displaystyle {1 \over x-2}$
+
 (b) $\displaystyle 2x + x^{2/3}$
+
 (c) $\displaystyle {e^x \over e^x - 1}$
 ```py
 import sympy as sp
@@ -265,6 +273,7 @@ turningPoints(f, x), saddlePoints(f, x)
 ## Basic Integrals with SymPy
 Determine the integrals of the functions.
 (a) $\displaystyle f(x) = x^3 + x$ in [0, 1]
+
 (b) $\displaystyle f(x) = e^x cos(x)
 ```py
 import sympy as sp
@@ -370,6 +379,7 @@ $\displaystyle 12.4074074074074$
 Find the arc length of the Archimedean spirals.
 
 (a) $\displaystyle r=\phi$ from $\phi = 0$ to $\phi = 1$
+
 (b) $\displaystyle r=e^{\phi}$ from $\phi = 0$ to $\phi = ln(2)$
 ```py
 import sympy as sp
