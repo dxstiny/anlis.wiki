@@ -429,7 +429,70 @@ TnMin(f, 0, *I, 5e-4)
 ```sh
 6
 ```
+To verify, we can also plot the approximation:
+```py
+import sympy as sp
+from anlis.series.taylor import taylorPlot
+
+x = sp.Symbol("x")
+f = sp.cos(x)
+
+taylorPlot(f, 0, 6, (-1, 1))
+```
+![image](https://user-images.githubusercontent.com/48208462/210357172-d7208ac7-fc32-4ab9-af9f-2e0bd983bad1.png)
 # Multidimensional Calculus
+## Plotting Contour Lines
+Draw the contour lines of the function $\displaystyle f(x, y) = 2x + 3y +1$ in the rectangle $[0, 6] x [-3, 3]$.
+```py
+import matplotlib.pyplot as plt
+import sympy as sp
+from anlis.multidimensional.contour import contourPlot
+
+x, y = sp.symbols("x y")
+f = 2*x + 3*y + 1
+plt.contour( *contourPlot(f, xmin = 0, xmax = 6, ymin = -3, ymax = 3) )
+```
+![image](https://user-images.githubusercontent.com/48208462/210357402-3808ba9f-2731-47a6-a1fa-d75087b850c3.png)
+
+Draw the contour lines of the function $\displaystyle f(x, y) = \sqrt{x^2 + y^2}$ in the rectangle $[-3, 3]^2$.
+```py
+import matplotlib.pyplot as plt
+import sympy as sp
+from anlis.multidimensional.contour import contourPlot
+
+x, y = sp.symbols("x y")
+f = sp.sqrt(x**2 + y**2)
+plt.contour( *contourPlot(f, xmin = -3, xmax = 3, ymin = -3, ymax = 3, count = 50) )
+```
+![image](https://user-images.githubusercontent.com/48208462/210357606-b7f5b6dd-7eaa-4d8e-99da-4ade4a1be23d.png)
+
+## Partial Derivatives
+Determine $\displaystyle V_r$ if $\displaystyle V = {1 \over 3} \pi r^2 h}$.
+```py
+import sympy as sp
+from anlis.multidimensional.derivative import partialDerivative
+
+r, h = sp.symbols("r h")
+V = 1/3 * sp.pi * r**2 * h
+
+partialDerivative(V, r)
+$\displaystyle 0.666666666666667 \pi h r$
+
+## Gradients
+Determine the gradient of the function $\displaystyle xe^x$.
+```py
+import sympy as sp
+from anlis.multidimensional.derivative import gradient
+
+x, y = sp.symbols("x y")
+f = x * sp.exp(y)
+
+gradient(f, x, y)
+```
+```sh
+(exp(y), x*exp(y))
+```
+
 ```py
 ```
 ```sh
