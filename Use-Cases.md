@@ -397,6 +397,40 @@ $\displaystyle {log(1 + \sqrt{2}) \over 2} + {\sqrt{2} \over 2}$
 
 $\displaystyle \sqrt{2}$
 # Power- and Taylor Series
-#TODO
+## Radius of Convergence
+Determine the radius of convergence of the following series:
+$$\displaystyle\sum_{k=0}^{\infty} { 5^{k+2} \over k+3 } x^{k+2}$$
+```py
+import sympy as sp
+from anlis.series.power import determine
+from anlis.convergence import radiusOfConvergence
+
+x, k = sp.symbols("x k")
+f = 5**(k+2) / (k + 3) * x**(k+2)
+
+ak = determine(f, x, k)
+
+radiusOfConvergence(ak, k)
+```
+$\displaystyle 1 \over 5$
+## Taylor Series
+Approximate the function $\displaystyle f(x) = cos(x)$ in the interval $[-1, 1]$ by a suitable Taylor polynomial with development point $\displaystyle x_0 = 0$ in such a way that the error is smaller than $\epsilon = 0.0005$.
+```py
+import sympy as sp
+from anlis.series.taylor import TnMin
+
+x = sp.Symbol("x")
+f = sp.cos(x)
+
+I = (-1, 1)
+
+TnMin(f, 0, *I, 5e-4)
+```
+```sh
+6
+```
 # Multidimensional Calculus
-#TODO
+```py
+```
+```sh
+```
