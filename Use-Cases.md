@@ -606,7 +606,7 @@ $\displaystyle e^{-t}*sin(t)**2$
 
 Determine the critical points of:
 
-$$\displaystyle f: {\rm I\!R} \to {\rm I\!R}^2, (x, y) \mapsto f(x, y) = -\sqrt{x^2 - y^2}$$
+$$\displaystyle f: \mathbb{R} \to \mathbb{R}^2, (x, y) \mapsto f(x, y) = -\sqrt{x^2 - y^2}$$
 ```py
 import sympy as sp
 from anlis.multidimensional.criticalPoints import criticalPoints
