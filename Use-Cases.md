@@ -509,10 +509,35 @@ directionalDerivative(f, x0, e, x, y)
 ```
 $\displaystyle \sqrt{2}$
 
+## Total Differential
+Given the function $\displaystyle g(u, v) = u^2 + uv$:
+
+(a) Find the total differential
+
+(b) Estimate the change in g when $(u, v)$ is changed from $(1, 2)$ to $(1.2, 2.1)$.
 ```py
+import sympy as sp
+from anlis.multidimensional.differential import totalDifferential, absoluteDifferential
+from IPython.display import display
+
+u, v = sp.symbols("u v")
+du, dv = sp.symbols("du dv")
+g = u**2 + u*v
+
+x0 = (1, 2)
+x1 = (1.2, 2.1)
+
+dg = totalDifferential(g, (du, dv), u, v) # (a)
+
+change = dg.subs({u: x0[0], v: x0[1], du: x1[0] - x0[0], dv: x1[1] - x0[1]}) # (b)
+# or
+change = absoluteDifferential(g, x0, (x1[0] - x0[0], x1[1] - x0[1]), u, v) # (b)
+
+display(dg, change)
 ```
-```sh
-```
+$\displaystyle du \left(2 u + v\right) + dv u$
+
+$0.9$
 
 ```py
 ```
