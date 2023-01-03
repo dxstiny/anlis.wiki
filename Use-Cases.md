@@ -539,10 +539,23 @@ $\displaystyle du \left(2 u + v\right) + dv u$
 
 $0.9$
 
+## Linearisation
+From a differentiable function $f(x, y)$ we know $\displaystyle f(1, 3) = 7$ and $\displaystyle \Nabla f(1, 3) = [2, -5]^T$. What is the equation of the tangent plane to the graph $f$ at the point $\displaystyle (1, 3, f(1, 3))$?
 ```py
+import sympy as sp
+from anlis.multidimensional.contour import contourTangent
+
+x, y, z = sp.symbols('x y z')
+
+gradient = ( 2 + 0 * x,
+            -5 + 0 * y,
+            -1 + 0 * z)
+
+x0 = (1, 3, 7)
+
+contourTangent(gradient, x0, (x, y, z))
 ```
-```sh
-```
+$\displaystyle 2x−5y−z+20$
 
 ```py
 ```
