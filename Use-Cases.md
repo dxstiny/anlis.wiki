@@ -602,7 +602,9 @@ partialCompositeDerivative(z, (fx, fy), t)
 $\displaystyle e^{-t}*sin(t)**2$
 
 ## Critical Points
-> :warning: **In this example, ANLIS fails to find the critical points!** (Because the solver has some issues with the root)
+> :warning: **In this example, ANLIS fails to find the critical points!**
+>
+> (Because the solver has some issues with the root)
 
 Determine the critical points of:
 
@@ -624,22 +626,71 @@ Gradient:  (-x/sqrt(x**2 + y**2), -y/sqrt(x**2 + y**2))
 []
 ```
 
-```py
-```
-```sh
-```
+> It works however in this example:
+
+Determine the critical points of:
+
+$$\displaystyle f: \mathbb{R} \to \mathbb{R}^2, (x, y) \mapsto f(x, y) = x^2 - y^2$$
 
 ```py
+import sympy as sp
+from anlis.multidimensional.criticalPoints import criticalPoints
+
+x, y = sp.symbols('x y')
+f = x**2 - y**2
+
+criticalPoints(f, x, y)
 ```
 ```sh
+[{x: 0, y: 0}]
 ```
 
+## Partial Derivatives of higher Orders
+For $\displaystyle f(x, y) = ysin(x) - xsin(y)$, verify that $\displaystyle h_{xyy}$, $\displaystyle h_{yxy}$, $\displaystyle h_{yyx}$ are identical.
 ```py
+import sympy as sp
+from anlis.multidimensional.derivative import partialDerivativeN
+
+x, y = sp.symbols('x y')
+f = y * sp.sin(x) - x * sp.sin(y)
+
+partialDerivativeN(f, (x, y, y)), partialDerivativeN(f, (y, x, y)), partialDerivativeN(f, (y, y, x))
 ```
 ```sh
+(sin(y), sin(y), sin(y))
 ```
 
+## Classification of Critical Points
+Determine and classify the critical points of $\displaystyle f(x, y) = 2x^2 -3xy + 8y^2 + x - y$. Draw the contour plot of $f$ and show that the local extremum is a global one.
 ```py
+import sympy as sp
+import matplotlib.pyplot as plt
+from anlis.multidimensional.criticalPoints import criticalPoints, maxima, minima
+from anlis.multidimensional.contour import contourPlot
+
+x, y = sp.symbols('x y')
+f = 2*x**2 - 3*x*y + 8*y**2 + x - y
+
+
+plt.contour(*contourPlot(f))
+criticalPoints(f, x, y), maxima(f, x, y), minima(f, x, y)
 ```
 ```sh
+([{x: -13/55, y: 1/55}], [], [{x: -13/55, y: 1/55}])
 ```
+![image](https://user-images.githubusercontent.com/48208462/210361705-a30fe4a2-94df-45ea-8ed3-a067cf99a04b.png)
+
+## Plotting Contour Lines of 3D-functions
+$$\displaystyle f(x, y) = 2x^2 -3xy + 8y^2 + x - y$$
+```py
+import sympy as sp
+from anlis.multidimensional.contour import contourPlot3d, View
+
+x, y = sp.symbols('x y')
+f = 2*x**2 - 3*x*y + 8*y**2 + x - y
+
+contourPlot3d(f, x, y, count = 100)
+contourPlot3d(f, x, y, count = 100, view = View.front())
+```
+![image](https://user-images.githubusercontent.com/48208462/210361784-538423c9-a138-4098-b823-38aa689352f1.png)
+![image](https://user-images.githubusercontent.com/48208462/210361800-31a8ded2-cb58-41c3-8297-fe6ca336f181.png)
