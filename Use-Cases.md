@@ -467,7 +467,7 @@ plt.contour( *contourPlot(f, xmin = -3, xmax = 3, ymin = -3, ymax = 3, count = 5
 ![image](https://user-images.githubusercontent.com/48208462/210357606-b7f5b6dd-7eaa-4d8e-99da-4ade4a1be23d.png)
 
 ## Partial Derivatives
-Determine $\displaystyle V_r$ if $\displaystyle V = {1 \over 3} \pi r^2 h}$.
+Determine $\displaystyle V_r$ if $\displaystyle V = {1 \over 3} \pi r^2 h$.
 ```py
 import sympy as sp
 from anlis.multidimensional.derivative import partialDerivative
@@ -491,6 +491,37 @@ gradient(f, x, y)
 ```
 ```sh
 (exp(y), x*exp(y))
+```
+
+## Directional Derivative
+Determine the directional derivative of the function $\displaystyle f(x, y) = x^2 + y^2$ at the point $\displaystyle \vec{x_0}=(1, 0)^T$ in the direction of $\displaystyle \vec{e}=(1,1)^T$.
+```py
+import sympy as sp
+from anlis.multidimensional.derivative import directionalDerivative
+
+x, y = sp.symbols("x y")
+f = x**2 + y**2
+
+x0 = (1, 0)
+e = (1, 1)
+
+directionalDerivative(f, x0, e, x, y)
+```
+$\displaystyle \sqrt{2}$
+
+```py
+```
+```sh
+```
+
+```py
+```
+```sh
+```
+
+```py
+```
+```sh
 ```
 
 ```py
