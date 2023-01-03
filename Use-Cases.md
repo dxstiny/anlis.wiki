@@ -540,7 +540,7 @@ $\displaystyle du \left(2 u + v\right) + dv u$
 $0.9$
 
 ## Linearisation
-From a differentiable function $f(x, y)$ we know $\displaystyle f(1, 3) = 7$ and $\displaystyle \Nabla f(1, 3) = [2, -5]^T$. What is the equation of the tangent plane to the graph $f$ at the point $\displaystyle (1, 3, f(1, 3))$?
+From a differentiable function $f(x, y)$ we know $\displaystyle f(1, 3) = 7$ and $\displaystyle \nabla f(1, 3) = [2, -5]^T$. What is the equation of the tangent plane to the graph $f$ at the point $\displaystyle (1, 3, f(1, 3))$?
 ```py
 import sympy as sp
 from anlis.multidimensional.contour import contourTangent
@@ -556,6 +556,83 @@ x0 = (1, 3, 7)
 contourTangent(gradient, x0, (x, y, z))
 ```
 $\displaystyle 2x−5y−z+20$
+
+## Newton-Raphson Method
+Using the Netwon-Raphson method, solve the non-linear system of equations:
+
+$$\displaystyle x-y+1 = 0$$
+
+$$\displaystyle x^2-y-1 = 0$$
+```py
+import sympy as sp
+from anlis.multidimensional.derivative import newtonRaphson
+
+x, y = sp.symbols('x y')
+F = ( x - y + 1, x**2 - y -1 )
+x0 = (1, 1)
+
+x, y = newtonRaphson(F, (x, y), x0)
+
+float(x), float(y)
+```
+```sh
+(2.0, 3.0)
+```
+
+## Partial Composite Derivative
+Determine $\displastyle {dz \over dt} using the chain rule if:
+
+$$\displaystyle z = xy^2$$
+
+$$\displaystyle x = e^{-t}$$
+
+$$\displaystyle y = sin(t)$$
+```py
+import sympy as sp
+from anlis.multidimensional.derivative import partialCompositeDerivative
+
+x, y, t = sp.symbols('x y t')
+
+z = x * y ** 2
+fx = sp.Eq(x, sp.exp(-t))
+fy = sp.Eq(y, sp.sin(t))
+
+partialCompositeDerivative(z, (fx, fy), t)
+```
+$\displaystyle e^{-t}*sin(t)**2$
+
+## Critical Points
+> :warning: **In this example, ANLIS fails to find the critical points!** (Because the solver has some issues with the root)
+
+Determine the critical points of:
+
+$$\displaystyle f: {\rm I\!R} \to {\rm I\!R}^2, (x, y) \mapsto f(x, y) = -\sqrt{x^2 - y^2}$$
+```py
+import sympy as sp
+from anlis.multidimensional.criticalPoints import criticalPoints
+
+x, y = sp.symbols('x y')
+f = -sp.sqrt(x**2 + y**2)
+
+criticalPoints(f, x, y)
+```
+```sh
+Warning: sqrt in gradient. There may be more critical points.
+Critical points are where the gradient is zero or undefined
+Gradient:  (-x/sqrt(x**2 + y**2), -y/sqrt(x**2 + y**2))
+
+[]
+```
+
+```py
+```
+```sh
+```
+
+```py
+```
+```sh
+```
 
 ```py
 ```
