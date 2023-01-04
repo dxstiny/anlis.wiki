@@ -275,7 +275,7 @@ turningPoints(f, x), saddlePoints(f, x)
 # Integral Calculus
 ## Basic Integrals with SymPy
 Determine the integrals of the functions.
-(a) $\displaystyle f(x) = x^3 + x$ in [0, 1]$
+(a) $\displaystyle f(x) = x^3 + x$ in $[0, 1]$
 
 (b) $\displaystyle f(x) = e^x cos(x)$
 ```py
@@ -580,7 +580,7 @@ float(x), float(y)
 ```
 
 ## Partial Composite Derivative
-Determine $\displastyle {dz \over dt} using the chain rule if:
+Determine $\displastyle {dz \over dt}$ using the chain rule if:
 
 $$\displaystyle z = xy^2$$
 
