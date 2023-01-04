@@ -275,9 +275,9 @@ turningPoints(f, x), saddlePoints(f, x)
 # Integral Calculus
 ## Basic Integrals with SymPy
 Determine the integrals of the functions.
-(a) $\displaystyle f(x) = x^3 + x$ in [0, 1]
+(a) $\displaystyle f(x) = x^3 + x$ in [0, 1]$
 
-(b) $\displaystyle f(x) = e^x cos(x)
+(b) $\displaystyle f(x) = e^x cos(x)$
 ```py
 import sympy as sp
 
@@ -476,8 +476,8 @@ r, h = sp.symbols("r h")
 V = 1/3 * sp.pi * r**2 * h
 
 partialDerivative(V, r)
+```
 $\displaystyle 0.666666666666667 \pi h r$
-
 ## Gradients
 Determine the gradient of the function $\displaystyle xe^x$.
 ```py
